@@ -1,4 +1,4 @@
-# 🔧 环境变量管理器
+# 🔧 Environment Variable Manager
 
 <div align="center">
 
@@ -10,221 +10,221 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux-lightgrey.svg)]()
 
-一个基于 **Tauri + React + Rust** 的跨平台环境变量管理工具，帮助开发者轻松管理用户级环境变量。
+A cross-platform **Tauri + React + Rust** environment variable manager that helps developers easily manage user-level environment variables.
 
-[特性](#特性) • [快速开始](#快速开始) • [使用说明](#使用说明) • [截图](#截图) • [开发](#开发)
+[Features](#features) • [Quick Start](#quick-start) • [Usage](#usage) • [Screenshots](#screenshots) • [Development](#development)
 
 </div>
 
-## 📋 目录
+## 📋 Table of Contents
 
-- [特性](#特性)
-- [技术栈](#技术栈)
-- [快速开始](#快速开始)
-  - [环境准备](#环境准备)
-  - [安装运行](#安装运行)
-- [使用说明](#使用说明)
-  - [查看环境变量](#查看环境变量)
-  - [添加环境变量](#添加环境变量)
-  - [编辑环境变量](#编辑环境变量)
-  - [删除环境变量](#删除环境变量)
-  - [搜索过滤](#搜索过滤)
-  - [主题切换](#主题切换)
-- [项目结构](#项目结构)
-- [开发](#开发)
-  - [开发模式](#开发模式)
-  - [构建应用](#构建应用)
-- [故障排除](#故障排除)
-- [贡献](#贡献)
-- [许可](#许可)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Quick Start](#quick-start)
+  - [Prerequisites](#prerequisites)
+  - [Installation](#installation)
+- [Usage](#usage)
+  - [View Environment Variables](#view-environment-variables)
+  - [Add Environment Variables](#add-environment-variables)
+  - [Edit Environment Variables](#edit-environment-variables)
+  - [Delete Environment Variables](#delete-environment-variables)
+  - [Search & Filter](#search--filter)
+  - [Theme Toggle](#theme-toggle)
+- [Project Structure](#project-structure)
+- [Development](#development)
+  - [Dev Mode](#dev-mode)
+  - [Build](#build)
+- [Troubleshooting](#troubleshooting)
+- [Contributing](#contributing)
+- [License](#license)
 
-## ✨ 特性
+## ✨ Features
 
-### 🎯 核心功能
-- ✅ **查看环境变量** - 以表格形式展示所有用户级环境变量
-- ➕ **添加环境变量** - 创建新的环境变量，支持实时验证
-- ✏️ **编辑环境变量** - 内联编辑，快速修改变量值
-- 🗑️ **删除环境变量** - 安全删除，确认机制防止误操作
-- 🔍 **搜索过滤** - 按变量名或值快速搜索
-- 🎨 **主题切换** - 支持亮色/暗色主题切换
+### 🎯 Core Features
+- ✅ **View Environment Variables** - Display all user-level env vars in a table
+- ➕ **Add Environment Variables** - Create new variables with real-time validation
+- ✏️ **Edit Environment Variables** - Inline editing for quick value updates
+- 🗑️ **Delete Environment Variables** - Safe deletion with confirmation
+- 🔍 **Search & Filter** - Quick search by variable name or value
+- 🎨 **Theme Toggle** - Light and dark mode support
 
-### 🛡️ 验证机制
-- ✅ **变量名格式验证** - 确保符合环境变量命名规范
-- 📁 **路径有效性检查** - 自动检测路径类型变量是否存在
-- 🔄 **实时验证** - 输入时即时反馈验证结果
-- ⚠️ **状态指示** - 清晰显示变量有效性状态
+### 🛡️ Validation
+- ✅ **Variable Name Format** - Ensures proper naming conventions
+- 📁 **Path Validation** - Auto-detects if path-type values exist
+- 🔄 **Real-time Validation** - Instant feedback while typing
+- ⚠️ **Status Indicators** - Clear validity status for each variable
 
-### 🎨 用户体验
-- 🌗 **明暗主题** - 护眼的暗色模式和清爽的亮色模式
-- 📱 **响应式设计** - 适配不同屏幕尺寸
-- 💾 **自动保存** - 修改立即持久化到 shell 配置文件
-- 📋 **一键复制** - 快速复制变量值到剪贴板
-- 🔄 **实时刷新** - 查看最新的环境变量状态
+### 🎨 User Experience
+- 🌗 **Light/Dark Themes** - Easy on the eyes in any lighting
+- 📱 **Responsive Design** - Adapts to different screen sizes
+- 💾 **Auto-save** - Changes persist immediately to shell config files
+- 📋 **One-click Copy** - Copy variable values to clipboard
+- 🔄 **Live Refresh** - View the latest environment variable state
 
-## 🏗️ 技术栈
+## 🏗️ Tech Stack
 
-- **前端**: React 18 + TypeScript + Vite
-- **后端**: Rust + Tauri Framework
-- **样式**: CSS3 (支持明暗主题)
-- **通信**: Tauri API (invoke/命令调用)
-- **平台**: macOS、Linux
-- **存储**: Shell 配置文件 (~/.bashrc, ~/.zshrc)
+- **Frontend**: React 18 + TypeScript + Vite
+- **Backend**: Rust + Tauri Framework
+- **Styling**: CSS3 (light/dark theme support)
+- **Communication**: Tauri API (invoke/commands)
+- **Platform**: macOS, Linux
+- **Storage**: Shell config files (~/.bashrc, ~/.zshrc)
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 环境准备
+### Prerequisites
 
-确保已安装以下工具：
+Ensure you have the following installed:
 
 - [Node.js](https://nodejs.org/) ≥ 18.0.0
 - [Rust](https://rustup.rs/) ≥ 1.70.0
-- [Tauri CLI](https://tauri.app/v1/guides/getting-started/prerequisites) (可选)
+- [Tauri CLI](https://tauri.app/v1/guides/getting-started/prerequisites) (optional)
 
-### 安装运行
+### Installation
 
-1. **克隆项目**
+1. **Clone the repository**
 ```bash
 git clone https://github.com/soladdev/tauri-boilerplate.git
 cd tauri-boilerplate
 ```
 
-2. **安装依赖**
+2. **Install dependencies**
 ```bash
 npm install
 ```
 
-3. **启动开发模式**
+3. **Start development mode**
 ```bash
 npm run tauri dev
 ```
 
-这将同时启动：
-- Vite 开发服务器 (http://localhost:1420)
-- Tauri 桌面应用
+This will start:
+- Vite dev server (http://localhost:1420)
+- Tauri desktop app
 
-4. **构建生产版本**
+4. **Build for production**
 ```bash
 npm run tauri build
 ```
 
-## 📖 使用说明
+## 📖 Usage
 
-### 查看环境变量
+### View Environment Variables
 
-应用启动后，会自动加载并显示所有用户级环境变量：
-- 📊 表格形式展示
-- 🏷️ 变量名列显示名称
-- 💬 值列显示内容（长文本自动截断）
-- ✅ 状态列显示有效性
-- ⚙️ 操作列提供编辑/删除按钮
+On startup, the app loads and displays all user-level environment variables:
+- 📊 Table layout
+- 🏷️ Variable name column
+- 💬 Value column (long text truncated)
+- ✅ Status column shows validity
+- ⚙️ Actions column with edit/delete buttons
 
-### 添加环境变量
+### Add Environment Variables
 
-1. 点击 **"➕ 添加变量"** 按钮
-2. 输入变量名（例如：`NODE_ENV`）
-3. 输入变量值（例如：`production`）
-4. 查看实时验证结果：
-   - ✅ 绿色表示变量有效
-   - ❌ 红色表示存在问题
-5. 点击 **"💾 保存"** 完成添加
+1. Click the **"➕ Add Variable"** button
+2. Enter variable name (e.g. `NODE_ENV`)
+3. Enter variable value (e.g. `production`)
+4. Check real-time validation:
+   - ✅ Green = valid
+   - ❌ Red = has issues
+5. Click **"💾 Save"** to add
 
-### 编辑环境变量
+### Edit Environment Variables
 
-1. 在变量列表中找到要编辑的变量
-2. 点击 **"✏️"** 编辑按钮
-3. 修改值列中的内容
-4. 点击 **"💾"** 保存或 **"❌"** 取消
+1. Find the variable in the list
+2. Click the **"✏️"** edit button
+3. Modify the value in the value column
+4. Click **"💾"** to save or **"❌"** to cancel
 
-### 删除环境变量
+### Delete Environment Variables
 
-1. 在变量列表中找到要删除的变量
-2. 点击 **"🗑️"** 删除按钮
-3. 在确认对话框中点击 **"确定"**
+1. Find the variable in the list
+2. Click the **"🗑️"** delete button
+3. Confirm in the dialog
 
-⚠️ **注意**: 删除的环境变量会从 shell 配置文件中移除
+⚠️ **Note**: Deleted variables are removed from your shell config file
 
-### 搜索过滤
+### Search & Filter
 
-在搜索框中输入关键字，可以按变量名或值进行过滤：
-- 实时搜索，无需按回车
-- 支持大小写不敏感匹配
-- 表格底部显示当前过滤结果数量
+Type in the search box to filter by variable name or value:
+- Real-time search, no Enter needed
+- Case-insensitive matching
+- Filtered count shown at the bottom
 
-### 主题切换
+### Theme Toggle
 
-点击右上角的 **"🌙/☀️"** 按钮切换主题：
-- 🌙 暗色主题 - 适合低光环境
-- ☀️ 亮色主题 - 适合明亮环境
+Click the **"🌙/☀️"** button in the top-right to switch themes:
+- 🌙 Dark theme - for low-light environments
+- ☀️ Light theme - for bright environments
 
-主题偏好会在下次启动时记住
+Theme preference is remembered on next launch
 
-## 🏛️ 项目结构
+## 🏛️ Project Structure
 
 ```
 tauri-boilerplate/
-├── src/                          # React 前端源码
-│   ├── main.tsx                  # React 入口文件
-│   ├── App.tsx                   # 主应用组件
-│   ├── App.css                   # 应用样式（明暗主题）
-│   └── index.css                 # 全局样式
-├── src-tauri/                    # Rust 后端源码
+├── src/                          # React frontend
+│   ├── main.tsx                  # React entry
+│   ├── App.tsx                   # Main app component
+│   ├── App.css                   # App styles (light/dark theme)
+│   └── index.css                 # Global styles
+├── src-tauri/                    # Rust backend
 │   ├── src/
-│   │   └── main.rs               # Rust 后端主文件
-│   │                               - get_env_vars() 获取环境变量
-│   │                               - add_env_var() 添加环境变量
-│   │                               - update_env_var() 更新环境变量
-│   │                               - delete_env_var() 删除环境变量
-│   │                               - validate_env_value() 验证环境变量
-│   ├── Cargo.toml                # Rust 依赖管理
-│   ├── tauri.conf.json           # Tauri 应用配置
-│   │                               - 窗口大小：1200x800
-│   │                               - 启用 fs 和 os 权限
-│   └── build.rs                  # 构建脚本
-├── index.html                    # HTML 入口
-├── vite.config.ts                # Vite 配置
-└── package.json                  # 前端依赖
-    └── 依赖:
+│   │   └── main.rs               # Rust backend
+│   │                               - get_env_vars()  Get env vars
+│   │                               - add_env_var()   Add env var
+│   │                               - update_env_var() Update env var
+│   │                               - delete_env_var() Delete env var
+│   │                               - validate_env_value() Validate
+│   ├── Cargo.toml                # Rust dependencies
+│   ├── tauri.conf.json           # Tauri config
+│   │                               - Window: 1200x800
+│   │                               - fs and os permissions enabled
+│   └── build.rs                  # Build script
+├── index.html                    # HTML entry
+├── vite.config.ts                # Vite config
+└── package.json                  # Frontend dependencies
+    └── Dependencies:
         ├── react ^18.2.0
         ├── @tauri-apps/api ^1.5.0
         ├── @tauri-apps/cli ^1.5.0
         └── vite ^4.4.5
 ```
 
-## 💻 开发
+## 💻 Development
 
-### 开发模式
+### Dev Mode
 
 ```bash
-# 启动开发服务器和桌面应用
+# Start dev server and desktop app
 npm run tauri dev
 
-# 仅启动前端（浏览器预览）
+# Frontend only (browser preview)
 npm run dev
 ```
 
-开发模式下支持：
-- 🔥 热重载（前端修改立即生效）
-- 🔄 实时编译（Rust 代码修改自动重新构建）
+Dev mode features:
+- 🔥 Hot reload (frontend changes apply instantly)
+- 🔄 Live rebuild (Rust changes auto-recompile)
 
-### 构建应用
+### Build
 
 ```bash
-# 构建生产版本
+# Build for production
 npm run tauri build
 ```
 
-构建产物：
-- macOS: `.dmg` 安装包
-- Linux: `.deb` 或 `.AppImage`
+Build outputs:
+- macOS: `.dmg` installer
+- Linux: `.deb` or `.AppImage`
 
-## 🔧 Rust API 文档
+## 🔧 Rust API Reference
 
-### 命令列表
+### Commands
 
 #### `get_env_vars()`
-获取所有用户级环境变量
+Get all user-level environment variables
 
-**返回值**: `Result<Vec<EnvVar>, String>`
+**Returns**: `Result<Vec<EnvVar>, String>`
 ```rust
 struct EnvVar {
     key: String,
@@ -235,136 +235,136 @@ struct EnvVar {
 ```
 
 #### `add_env_var(key: String, value: String)`
-添加新的环境变量
+Add a new environment variable
 
-**参数**:
-- `key`: 变量名
-- `value`: 变量值
+**Parameters**:
+- `key`: Variable name
+- `value`: Variable value
 
-**返回值**: `Result<(), String>`
+**Returns**: `Result<(), String>`
 
-**验证规则**:
-- 变量名不能为空
-- 必须以字母或下划线开头
-- 只能包含字母、数字和下划线
-- 不能与已存在变量重复
+**Validation rules**:
+- Key cannot be empty
+- Must start with letter or underscore
+- Only letters, numbers, and underscores allowed
+- Cannot duplicate existing variables
 
 #### `update_env_var(key: String, value: String)`
-更新现有环境变量
+Update an existing environment variable
 
-**参数**:
-- `key`: 变量名
-- `value`: 新值
+**Parameters**:
+- `key`: Variable name
+- `value`: New value
 
-**返回值**: `Result<(), String>`
+**Returns**: `Result<(), String>`
 
 #### `delete_env_var(key: String)`
-删除环境变量
+Delete an environment variable
 
-**参数**:
-- `key`: 要删除的变量名
+**Parameters**:
+- `key`: Variable name to delete
 
-**返回值**: `Result<(), String>`
+**Returns**: `Result<(), String>`
 
 #### `validate_env_value(key: &str, value: &str)`
-验证环境变量值
+Validate environment variable value
 
-**参数**:
-- `key`: 变量名
-- `value`: 变量值
+**Parameters**:
+- `key`: Variable name
+- `value`: Variable value
 
-**返回值**: `Result<(bool, Option<String>), String>`
-- `(true, None)`: 验证通过
-- `(false, Some(msg))`: 验证失败，返回错误信息
+**Returns**: `Result<(bool, Option<String>), String>`
+- `(true, None)`: Validation passed
+- `(false, Some(msg))`: Validation failed, returns error message
 
-## 🐛 故障排除
+## 🐛 Troubleshooting
 
-### 问题：编译失败，显示 "cannot find command tauri"
+### Build fails with "cannot find command tauri"
 
-**解决方案**:
+**Solution**:
 ```bash
 npm install
-# 或者全局安装 Tauri CLI
+# Or install Tauri CLI globally
 npm install -g @tauri-apps/cli
 ```
 
-### 问题：权限错误，无法修改 shell 配置
+### Permission error when modifying shell config
 
-**原因**: 需要写入权限到 `~/.bashrc` 或 `~/.zshrc`
+**Cause**: Write permissions required for `~/.bashrc` or `~/.zshrc`
 
-**解决方案**:
-1. 确保有文件的写入权限
-2. 检查文件是否存在
-3. 手动创建缺失的配置文件
+**Solution**:
+1. Ensure you have write access to the file
+2. Check if the file exists
+3. Create the config file manually if missing
 
-### 问题：环境变量修改后不生效
+### Environment variable changes don't take effect
 
-**原因**: 当前会话的环境变量不会自动更新
+**Cause**: Current session doesn't auto-update
 
-**解决方案**:
+**Solution**:
 ```bash
-# 重新加载 shell 配置
+# Reload shell config
 source ~/.bashrc
-# 或
+# or
 source ~/.zshrc
 ```
 
-### 问题：路径验证过于严格
+### Path validation too strict
 
-**说明**: 当前版本会对包含 `/` 或 `\` 的值进行路径存在性检查
+**Note**: Values containing `/` or `\` are checked for path existence
 
-**解决**: 如果不是实际路径，请使用相对路径或避免使用 `/` 字符
+**Workaround**: Use relative paths or avoid `/` if not an actual path
 
-## 🤝 贡献
+## 🤝 Contributing
 
-欢迎提交 Issues 和 Pull Requests！
+Issues and Pull Requests are welcome!
 
-### 开发流程
+### Workflow
 
-1. Fork [此仓库](https://github.com/soladdev/tauri-boilerplate)
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 打开 Pull Request
+1. Fork [this repository](https://github.com/soladdev/tauri-boilerplate)
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-## 📄 许可
+## 📄 License
 
-本项目基于 MIT 许可证开源 - 查看 [LICENSE](LICENSE) 文件了解详情
+This project is open source under the MIT License - see [LICENSE](LICENSE) for details.
 
-## 📸 截图
+## 📸 Screenshots
 
-### 亮色主题
+### Light Theme
 ```
 ┌──────────────────────────────────────────────────────────┐
-│ 🔧 环境变量管理器          [🌙] [🔄] [➕ 添加变量]          │
+│ 🔧 Environment Variable Manager   [🌙] [🔄] [➕ Add]      │
 ├──────────────────────────────────────────────────────────┤
-│ 🔍 搜索环境变量...                                       │
+│ 🔍 Search environment variables...                       │
 ├──────────────────────────────────────────────────────────┤
-│ 变量名      │ 值                    │ 状态   │ 操作   │
+│ Name        │ Value                 │ Status  │ Actions  │
 ├──────────────────────────────────────────────────────────┤
-│ NODE_ENV    │ development           │ ✅ 有效 │ ✏️ 🗑️  │
-│ PATH        │ /usr/local/bin:...    │ ✅ 有效 │ ✏️ 🗑️  │
-│ JAVA_HOME   │ /opt/java             │ ❌ 无效 │ ✏️ 🗑️  │
+│ NODE_ENV    │ development           │ ✅ Valid │ ✏️ 🗑️   │
+│ PATH        │ /usr/local/bin:...    │ ✅ Valid │ ✏️ 🗑️   │
+│ JAVA_HOME   │ /opt/java             │ ❌ Invalid│ ✏️ 🗑️   │
 └──────────────────────────────────────────────────────────┘
-共 3 个环境变量 | 显示 3 个
-💡 修改的环境变量会保存到 shell 配置文件中
+3 env vars total | Showing 3
+💡 Changes are saved to your shell config file
 ```
 
-### 暗色主题
-[切换为暗色配色方案]
+### Dark Theme
+[Switch to dark color scheme]
 
-## 🙏 致谢
+## 🙏 Acknowledgments
 
-- [Tauri Team](https://tauri.app/) - 优秀的跨平台应用框架
-- [React Team](https://reactjs.org/) - 前端 UI 库
-- [Rust Team](https://www.rust-lang.org/) - 系统编程语言
+- [Tauri Team](https://tauri.app/) - Cross-platform app framework
+- [React Team](https://reactjs.org/) - Frontend UI library
+- [Rust Team](https://www.rust-lang.org/) - Systems programming language
 
 ---
 
 <div align="center">
 
-**⭐ 如果这个项目对你有帮助，请给我们一个星标！**
+**⭐ If this project helps you, please give it a star!**
 
-[⬆ 回到顶部](#环境变量管理器)
+[⬆ Back to top](#environment-variable-manager)
 
 </div>
