@@ -158,14 +158,12 @@ fn is_valid_var_name(name: &str) -> bool {
 // 获取shell配置文件路径
 fn get_shell_config_path() -> Result<PathBuf, String> {
     let home = env::var("HOME").map_err(|_| "无法获取HOME目录".to_string())?;
-
     let shell = env::var("SHELL").unwrap_or_default();
     let config_file = if shell.contains("zsh") {
         format!("{}/.zshrc", home)
     } else {
         format!("{}/.bashrc", home)
     };
-
     Ok(PathBuf::from(config_file))
 }
 
@@ -217,25 +215,26 @@ fn update_shell_config(key: &str, value: &str) -> Result<(), String> {
         .map_err(|e| format!("无法读取配置文件: {}", e))?;
 
     let export_line = format!("export {}=", key);
-    let lines: Vec<&str> = content.split('\n').collect();
-    let mut new_lines: Vec<String> = Vec::new();
     let mut found = false;
+    let new_lines: Vec<String> = content
+        .lines()
+        .map(|line| {
+            if line.starts_with(&export_line) {
+                found = true;
+                format!("export {}={}", key, value)
+            } else {
+                line.to_string()
+            }
+        })
+        .collect();
 
-    for line in lines {
-        if line.starts_with(&export_line) {
-            new_lines.push(format!("export {}={}", key, value));
-            found = true;
-        } else {
-            new_lines.push(line.to_string());
-        }
-    }
-
-    // 如果未找到，添加新行
+    let mut new_content = new_lines.join("\n");
     if !found {
-        new_lines.push(format!("export {}={}", key, value));
+        if !new_content.ends_with('\n') {
+            new_content.push('\n');
+        }
+        new_content.push_str(&format!("export {}={}\n", key, value));
     }
-
-    let new_content = new_lines.join("\n");
     fs::write(&config_path, new_content)
         .map_err(|e| format!("无法写入配置文件: {}", e))?;
 
@@ -253,12 +252,11 @@ fn remove_from_shell_config(key: &str) -> Result<(), String> {
     let content = fs::read_to_string(&config_path)
         .map_err(|e| format!("无法读取配置文件: {}", e))?;
 
-    let export_pattern = format!("export {}", key);
-    let lines: Vec<&str> = content.split('\n').collect();
-    let new_lines: Vec<String> = lines
-        .into_iter()
-        .filter(|line| !line.starts_with(&export_pattern) && !line.trim().is_empty())
-        .map(|line| line.to_string())
+    let export_pattern = format!("export {}=", key);
+    let new_lines: Vec<String> = content
+        .lines()
+        .filter(|line| !line.starts_with(&export_pattern))
+        .map(str::to_string)
         .collect();
 
     let new_content = new_lines.join("\n");

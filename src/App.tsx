@@ -1,7 +1,8 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useMemo, lazy, Suspense } from 'react';
 import { invoke } from '@tauri-apps/api/tauri';
 import './App.css';
-import JsonTool from './JsonTool';
+
+const JsonTool = lazy(() => import('./JsonTool'));
 
 interface EnvVar {
   key: string;
@@ -36,19 +37,18 @@ function App() {
   const [editValue, setEditValue] = useState('');
 
   // 加载环境变量
-  const loadEnvVars = async () => {
+  const loadEnvVars = useCallback(async () => {
     try {
       const vars = await invoke<EnvVar[]>('get_env_vars');
       setEnvVars(vars);
     } catch (err) {
       setError(err instanceof Error ? err.message : '加载环境变量失败');
     }
-  };
+  }, []);
 
-  // 初始化加载
   useEffect(() => {
     loadEnvVars();
-  }, []);
+  }, [loadEnvVars]);
 
   // 验证新变量
   useEffect(() => {
@@ -154,11 +154,15 @@ function App() {
     }
   };
 
-  // 过滤环境变量
-  const filteredVars = envVars.filter((envVar) =>
-    envVar.key.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    envVar.value.toLowerCase().includes(searchTerm.toLowerCase())
-  );
+  // 过滤环境变量 (memoized)
+  const filteredVars = useMemo(() => {
+    const term = searchTerm.toLowerCase();
+    return envVars.filter(
+      (envVar) =>
+        envVar.key.toLowerCase().includes(term) ||
+        envVar.value.toLowerCase().includes(term)
+    );
+  }, [envVars, searchTerm]);
 
   return (
     <div className={`app ${isDarkMode ? 'dark' : 'light'}`}>
@@ -381,7 +385,9 @@ function App() {
               </footer>
             </>
           ) : (
-            <JsonTool isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
+            <Suspense fallback={<div className="loading-placeholder">加载中...</div>}>
+              <JsonTool isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />
+            </Suspense>
           )}
         </main>
       </div>

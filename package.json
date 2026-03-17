@@ -1,7 +1,11 @@
 {
-  "name": "tauri-rust-react-mvp",
+  "name": "tauri-boilerplate",
   "version": "0.1.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soladdev/tauri-boilerplate.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

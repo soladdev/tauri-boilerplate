@@ -57,7 +57,7 @@ npm run dev
 
 ### 文件结构
 ```
-tauri-rust-react-mvp/
+tauri-boilerplate/
 ├── src/                    # React 前端源码
 │   ├── App.tsx            # 主应用组件
 │   ├── main.tsx           # 入口文件

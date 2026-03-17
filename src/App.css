@@ -119,6 +119,13 @@
   transition: background-color 0.3s ease;
 }
 
+.loading-placeholder {
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
 /* =======================
    头部
    ======================= */

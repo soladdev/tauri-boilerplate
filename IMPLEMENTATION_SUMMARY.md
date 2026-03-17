@@ -145,7 +145,7 @@ npm run tauri build
 ## 📁 项目结构
 
 ```
-tauri-rust-react-mvp/
+tauri-boilerplate/
 ├── src/                          # React 前端
 │   ├── main.tsx                  # 应用入口
 │   ├── App.tsx                   # 主应用组件

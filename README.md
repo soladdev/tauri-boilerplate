@@ -2,8 +2,8 @@
 
 <div align="center">
 
-[![GitHub stars](https://img.shields.io/github/stars/qindongliang/tauri-rust-react-mvp?style=social)](https://github.com/qindongliang/tauri-rust-react-mvp)
-[![GitHub forks](https://img.shields.io/github/forks/qindongliang/tauri-rust-react-mvp?style=social)](https://github.com/qindongliang/tauri-rust-react-mvp/fork)
+[![GitHub stars](https://img.shields.io/github/stars/soladdev/tauri-boilerplate?style=social)](https://github.com/soladdev/tauri-boilerplate)
+[![GitHub forks](https://img.shields.io/github/forks/soladdev/tauri-boilerplate?style=social)](https://github.com/soladdev/tauri-boilerplate/fork)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Rust](https://img.shields.io/badge/Rust-1.2-orange.svg)](https://www.rust-lang.org/)
 [![React](https://img.shields.io/badge/React-18.2-blue.svg)](https://reactjs.org/)
@@ -82,12 +82,18 @@
 
 ### 安装运行
 
-1. **安装依赖**
+1. **克隆项目**
+```bash
+git clone https://github.com/soladdev/tauri-boilerplate.git
+cd tauri-boilerplate
+```
+
+2. **安装依赖**
 ```bash
 npm install
 ```
 
-2. **启动开发模式**
+3. **启动开发模式**
 ```bash
 npm run tauri dev
 ```
@@ -96,7 +102,7 @@ npm run tauri dev
 - Vite 开发服务器 (http://localhost:1420)
 - Tauri 桌面应用
 
-3. **构建生产版本**
+4. **构建生产版本**
 ```bash
 npm run tauri build
 ```
@@ -155,7 +161,7 @@ npm run tauri build
 ## 🏛️ 项目结构
 
 ```
-tauri-rust-react-mvp/
+tauri-boilerplate/
 ├── src/                          # React 前端源码
 │   ├── main.tsx                  # React 入口文件
 │   ├── App.tsx                   # 主应用组件
@@ -315,7 +321,7 @@ source ~/.zshrc
 
 ### 开发流程
 
-1. Fork 此仓库
+1. Fork [此仓库](https://github.com/soladdev/tauri-boilerplate)
 2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)

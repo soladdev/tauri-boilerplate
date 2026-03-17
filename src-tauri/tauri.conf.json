@@ -33,8 +33,8 @@
         "depends": []
       },
       "externalBin": [],
-      "identifier": "com.example.tauri-react-mvp",
-      "longDescription": "A simple Tauri + React + Rust example",
+      "identifier": "com.soladdev.tauri-boilerplate",
+      "longDescription": "Tauri + React + Rust boilerplate with env manager and JSON tools",
       "targets": "all"
     },
     "security": {

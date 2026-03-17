@@ -163,7 +163,8 @@ function JsonTool({ isDarkMode, setIsDarkMode }: JsonToolProps) {
   const handleCopy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      // 可以添加成功提示
+      setError('');
+      // Success feedback via temporary state - could use toast in future
     } catch (err) {
       setError('复制失败');
     }

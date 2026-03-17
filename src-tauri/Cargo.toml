@@ -1,8 +1,8 @@
 [package]
-name = "tauri-rust-react-mvp"
+name = "tauri-boilerplate"
 version = "0.1.0"
-description = "A simple Tauri + React + Rust example"
-authors = ["you"]
+description = "Tauri + React + Rust boilerplate with env manager and JSON tools"
+authors = ["soladdev"]
 edition = "2021"
 
 [build-dependencies]
